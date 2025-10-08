@@ -1,0 +1,44 @@
+/* 1. 清除html和body的默认外边距，避免页面边缘出现空白 */
+html, body {
+  margin: 0;
+}
+
+/* 2. 配置html基础样式：设置字体与高度 */
+html {
+  font-family: sans-serif; /* 使用无衬线字体 */
+  height: 100%; /* 让html标签占满整个浏览器高度 */
+}
+
+/* 3. 配置body核心样式：控制页面滚动与高度继承 */
+body {
+  overflow: hidden; /* 隐藏页面滚动条，避免Canvas画布因滚动导致显示不全 */
+  height: inherit; /* 继承html的100%高度，确保body占满屏幕，使Canvas能填充整个页面 */
+}
+
+h1 {
+  font-size: 2rem;
+  letter-spacing: -1px; /* 缩小字符间距，让标题更紧凑美观 */
+  position: absolute; /* 绝对定位：脱离文档流，固定在页面指定位置（不影响其他元素） */
+  margin: 0; /* 清除标题默认外边距，避免位置偏移 */
+  top: 10px; 
+  left: 20px;
+  color: transparent; /* 将文字本身设为透明，通过文字阴影显形（实现“发光”效果） */
+  text-shadow: 0 0 4px white; /* 白色文字阴影（水平偏移0，垂直偏移0，模糊4px），模拟发光效果 */
+}
+
+.info {
+  position: absolute; /* 绝对定位：固定在页面右上角，不随Canvas内容滚动 */
+  margin: 0; /* 清除默认外边距，避免位置偏移 */
+  right: 20px; 
+  color: #aaa; 
+  font-size: 1.2rem; 
+  text-shadow: 0 0 2px black; /* 黑色文字阴影 */
+}
+
+.remaining {
+  top: 10px; 
+}
+
+.score {
+  top: 40px; 
+}
